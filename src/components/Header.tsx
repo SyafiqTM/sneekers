@@ -12,7 +12,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
         <Link to="/" className="text-xl font-extrabold tracking-tighter uppercase">
-          SNKRS
+          SneeKers
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wide">

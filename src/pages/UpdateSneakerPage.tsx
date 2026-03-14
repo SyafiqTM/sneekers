@@ -16,7 +16,7 @@ function UpdateSneakerPage() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6">
-        <span>SNKRS</span>
+        <span>SneeKers</span>
         <span>/</span>
         <button
           onClick={() => navigate('/inventory')}
