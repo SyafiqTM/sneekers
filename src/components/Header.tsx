@@ -1,10 +1,12 @@
-import { ShoppingBag, Heart } from "lucide-react";
+import { ShoppingBag, Heart, Package, LogOut, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useStore } from "@/context/StoreContext";
+import { useUser } from "@/context/UserContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Header() {
   const { cartCount, setCartOpen, wishlist } = useStore();
+  const { userName, isAuthenticated, logout } = useUser();
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -16,9 +18,28 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wide">
           <Link to="/" className="hover:text-accent transition-colors">Shop</Link>
           <Link to="/wishlist" className="hover:text-accent transition-colors">Wishlist</Link>
+          <Link to="/inventory" className="hover:text-accent transition-colors flex items-center gap-1.5">
+            <Package className="w-4 h-4" />
+            Inventory
+          </Link>
         </nav>
 
         <div className="flex items-center gap-4">
+          {isAuthenticated && userName && (
+            <>
+              <div className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                <User className="w-4 h-4" />
+                <span>{userName}</span>
+              </div>
+              <button
+                onClick={logout}
+                title="Logout"
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </>
+          )}
           <Link to="/wishlist" className="relative p-2 hover:text-accent transition-colors">
             <Heart className="w-5 h-5" />
             <AnimatePresence>
